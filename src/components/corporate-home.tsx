@@ -10,6 +10,7 @@ import { homeContent, languageLabels, type Lang } from "@/content/home";
 import { brands, businessServices, products } from "@/data/services";
 
 import "@/corporate-home.css";
+import { SiteVisitorCount } from "@/components/site-visitor-count";
 
 // Every published entry comes from the existing public registry; no customer projects live here.
 const portfolio = [...brands, ...businessServices, ...products];
@@ -134,6 +135,7 @@ export function CorporateHome() {
       <main id="main-content">
         <section className="editorial-hero" aria-labelledby="hero-title">
           <div className="hero-copy">
+            <SiteVisitorCount />
             <p className="brand-axis">
               <span>Data</span> · Green · Intelligence · <span>Link</span>
             </p>
