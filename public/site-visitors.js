@@ -37,7 +37,7 @@
       const visitors = target.querySelector("[data-dgi-visitors]");
       const views = target.querySelector("[data-dgi-views]");
       if (visitors)
-        visitors.textContent = `오늘 ${number.format(latest.todayVisitors)} · 전체 ${number.format(latest.totalVisitors)}`;
+        visitors.textContent = `오늘 ${number.format(latest.todayVisitors)}\u00a0\u00a0\u00a0전체 ${number.format(latest.totalVisitors)}`;
       if (views)
         views.textContent = `페이지뷰 오늘 ${number.format(latest.todayViews)} · 전체 ${number.format(latest.totalViews)}`;
       target.title = `익명 브라우저 기준 · 한국시간 · ${latest.since} 집계 시작`;
