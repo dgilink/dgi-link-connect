@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SiteVisitorCount } from "@/components/site-visitor-count";
 
 export function CorporateDetailLayout({ children }: { children: ReactNode }) {
   return (
@@ -65,6 +66,7 @@ export function DetailHero({
     <section className="relative bg-white">
       <div className="relative mx-auto grid min-h-[480px] max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
         <div>
+          <SiteVisitorCount />
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[color:var(--navy)]">
             {eyebrow}
           </p>
