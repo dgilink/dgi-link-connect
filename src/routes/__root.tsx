@@ -118,7 +118,7 @@ function RootComponent() {
     if (document.getElementById("dgi-site-visitors-script")) return;
     const script = document.createElement("script");
     script.id = "dgi-site-visitors-script";
-    script.src = "/site-visitors.js?v=20261204-compact";
+    script.src = "/site-visitors.js?v=20261204-spacing";
     script.defer = true;
     document.body.append(script);
   }, []);
