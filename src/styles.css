@@ -6,6 +6,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.dgi-site-visitors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #526071;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
