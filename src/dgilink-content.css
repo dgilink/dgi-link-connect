@@ -1,0 +1,173 @@
+/* =========================================================
+   DGI LINK 공통 본문 CSS v2.1
+   근거: DGI_LINK_웹콘텐츠_디자인_통합지침_v2.1.md §7
+   적용: WordPress 추가 CSS / 티스토리 스킨 CSS / Blogger 테마 CSS /
+         kfarmai.com·newdaewon.kr 전역 CSS
+   원칙: 상·하·좌·우 색띠 전면 금지, 구분은 여백과 글자 위계로만
+   ========================================================= */
+
+/* 1. 색 토큰 — --dl-primary만 사이트별로 바꾼다 */
+:root {
+  --dl-text: #1A1A1A;
+  --dl-sub: #555555;
+  --dl-line: #E5E5E5;
+  --dl-bg: #FFFFFF;
+  --dl-primary: #1A56DB;   /* 사이트 브랜드색으로 교체. 링크·버튼·차트 핵심에만 사용 */
+  --dl-warn: #C62828;      /* 마감·주의 전용 */
+}
+
+/* 2. 본문 컨테이너
+   WordPress: .entry-content, .wp-block-post-content
+   티스토리:  #article-view, .tt_article_useless_p_margin, .contents_style
+   Blogger:   .post-body
+   직접 만든 사이트: .dl-content 클래스를 본문 래퍼에 붙인다 */
+.entry-content, .wp-block-post-content,
+#article-view, .tt_article_useless_p_margin, .contents_style,
+.post-body, .dl-content {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--dl-text);
+  background: var(--dl-bg);
+  font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+@media (min-width: 768px) {
+  .entry-content, .wp-block-post-content,
+  #article-view, .tt_article_useless_p_margin, .contents_style,
+  .post-body, .dl-content { font-size: 18px; }
+}
+
+/* 3. 제목 — 밑줄·색띠·배경·장식 막대 제거 */
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(h2, h3, h4) {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--dl-text);
+  font-weight: 700;
+  line-height: 1.4;
+}
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(h2, h3, h4)::before,
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(h2, h3, h4)::after {
+  content: none !important;
+  display: none !important;
+}
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) h2 {
+  font-size: 1.35em;   /* 모바일 약 23px */
+  margin: 2.6em 0 0.9em;
+}
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) h3 {
+  font-size: 1.15em;
+  margin: 2em 0 0.7em;
+}
+
+/* 4. 문단 */
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) p {
+  margin: 0 0 1.2em;
+}
+
+/* 5. 인용구·풀쿼트 — 왼쪽 세로선 제거, 들여쓰기로만 구분 */
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(blockquote, .wp-block-quote, .wp-block-pullquote) {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  margin: 1.8em 0 !important;
+  padding: 0 0 0 1.25em !important;
+  font-size: 1.05em;
+  color: var(--dl-text);
+  text-align: left;
+}
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(blockquote, .wp-block-quote, .wp-block-pullquote)::before,
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(blockquote, .wp-block-quote, .wp-block-pullquote)::after {
+  content: none !important;
+}
+
+/* 6. 구분선 — 선 대신 여백 */
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(hr, .wp-block-separator) {
+  border: 0 !important;
+  height: 0 !important;
+  background: none !important;
+  margin: 3em 0 !important;
+}
+
+/* 7. 강조 */
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) strong { font-weight: 700; }
+.dl-warn { color: var(--dl-warn); font-weight: 700; }
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) a {
+  color: var(--dl-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 8. 이미지·캡션 */
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) img {
+  max-width: 100%;
+  height: auto;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(figcaption, .wp-caption-text) {
+  font-size: 14px;
+  color: var(--dl-sub);
+  margin-top: 0.5em;
+  text-align: left;
+}
+
+/* 9. 표 — 1px 중립선만, 머리글 배경색 띠 없음 */
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+  margin: 1.5em 0;
+}
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) :is(th, td) {
+  border: 1px solid var(--dl-line) !important;
+  padding: 0.6em 0.75em;
+  text-align: left;
+  vertical-align: top;
+  background: none !important;
+}
+:is(.entry-content, .wp-block-post-content, #article-view, .tt_article_useless_p_margin, .contents_style, .post-body, .dl-content) th { font-weight: 700; }
+.dl-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* 10. 버튼 — 단색, 그림자·그라데이션 없음, 터치 48px */
+.dl-btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 0.6em 0;
+  padding: 0.8em 1em;
+  background: var(--dl-primary);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none !important;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+@media (min-width: 768px) {
+  .dl-btn { display: inline-block; width: auto; min-width: 280px; }
+}
+
+/* 11. 데이터 기준 한 줄 (누적 데이터 글 §10.1) */
+.dl-data-basis {
+  font-size: 15px;
+  color: var(--dl-sub);
+  margin: 0 0 1.5em;
+}
+
+/* 12. 사이트 헤더·푸터 가장자리 색띠 제거
+   테마마다 클래스가 다르므로 적용 후 실제 화면에서 확인하고 필요하면 선택자를 추가한다 */
+:is(.site-header, .site-footer, #masthead, #colophon, #header, #footer, .header-outer, .footer-outer) {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
