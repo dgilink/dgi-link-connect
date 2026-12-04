@@ -1,3 +1,5 @@
+@import "./dgilink-content.css";
+@import "./dgilink-content-adapter.css";
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";

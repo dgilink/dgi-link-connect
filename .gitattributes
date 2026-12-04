@@ -1,0 +1,3 @@
+# Preserve canonical policy SHA-256 bytes across platforms.
+/DGI_LINK_* -text whitespace=cr-at-eol
+/dgilink-content.css -text whitespace=cr-at-eol

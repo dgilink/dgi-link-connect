@@ -1141,3 +1141,90 @@
     transition: none;
   }
 }
+
+/* DGI LINK v2.1: remove decorative photograph bars and gradient overlays. */
+.corporate-home .hero-visual::after,
+.corporate-home .hero-visual-line,
+.corporate-home .contact-geometry {
+  display: none;
+}
+.corporate-home .hero-visual figcaption {
+  position: relative;
+  inset: auto;
+  padding: 12px;
+  background: #fff;
+  color: #1a1a1a;
+  font-size: 14px;
+}
+.corporate-home
+  :is(
+    .hero-description,
+    .section-description,
+    .contact-inner > div > p:not(.eyebrow),
+    .company-body > p
+  ) {
+  font-size: 18px;
+  line-height: 1.75;
+}
+.corporate-home
+  :is(
+    .brand-axis,
+    .eyebrow,
+    .project-note,
+    .project-copy p,
+    .operator-disclosures p,
+    .hero-stats dt,
+    .service-short,
+    .service-tags,
+    .project-category
+  ) {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.corporate-home .hero-visual {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+}
+.corporate-home .hero-visual > img {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.corporate-home .visual-message {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  padding: 12px;
+  background: #fff;
+  color: #081f38;
+  line-height: 1.75;
+}
+.corporate-home .hero-visual figcaption {
+  line-height: 1.75;
+}
+.corporate-home .brand-axis span {
+  color: #0369a1;
+}
+@media (max-width: 767px) {
+  .corporate-home
+    :is(
+      .hero-description,
+      .section-description,
+      .contact-inner > div > p:not(.eyebrow),
+      .company-body > p
+    ) {
+    font-size: 17px;
+  }
+  .corporate-home .hero-visual {
+    height: auto;
+    max-height: none;
+  }
+  .corporate-home .hero-visual > img {
+    flex: none;
+    height: auto;
+  }
+}
