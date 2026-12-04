@@ -114,11 +114,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    if (document.getElementById("dgi-site-visitors-script")) return;
+    const script = document.createElement("script");
+    script.id = "dgi-site-visitors-script";
+    script.src = "/site-visitors.js?v=20261204-v2";
+    script.defer = true;
+    document.body.append(script);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <div className="dgi-site-visitors" data-dgi-site-visitors role="status">
+        <span data-dgi-visitors>방문자 오늘 — · 전체 —</span>
+        <span data-dgi-views>페이지뷰 오늘 — · 전체 —</span>
+      </div>
     </QueryClientProvider>
   );
 }
